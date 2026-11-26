@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17133d">
+<title>LIPAHUB Media | Videos, Photos & Updates</title>
+<meta name="description" content="LIPAHUB Media — videos, photos, captions, digital tips and community updates.">
+<style>
+:root{--ink:#211d39;--muted:#77738b;--purple:#7257e8;--deep:#17133d;--gold:#ffd078;--bg:#f7f6fb;--line:#e9e6f1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}a{text-decoration:none;color:inherit}
+header{background:var(--deep);color:#fff;padding:17px 0;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #15102c20}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:900;font-size:21px;letter-spacing:-.8px}.brand span{color:var(--gold)}.brand small{display:block;font-size:9px;letter-spacing:3px;color:#c6c0e2;margin-top:3px}.navlinks{display:flex;gap:22px;font-size:13px;color:#ded9f4}.navlinks a:hover{color:var(--gold)}
+.hero{background:linear-gradient(115deg,#17133d,#382879);color:white;padding:55px 0 48px}.hero-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}.eyebrow{font-size:10px;font-weight:bold;letter-spacing:2px;color:#c4b8ff}.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.07;margin:14px 0}.hero h1 span{color:var(--gold)}.hero p{max-width:570px;color:#d4cfea;line-height:1.7;font-size:14px}.hero-chip{border:1px solid #ffffff35;border-radius:16px;padding:20px 22px;min-width:190px;background:#ffffff0c}.hero-chip b{display:block;font-size:28px;color:var(--gold)}.hero-chip small{color:#d3ccec}
+main{padding:30px 0 60px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px;align-items:start}.section-title{font-size:20px;margin:0 0 15px}.composer,.side-card,.post{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 7px 24px #22194b08}.composer{padding:20px;margin-bottom:24px}.composer-top{display:flex;align-items:center;gap:11px;margin-bottom:15px}.avatar{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#8c72f4,#5037bc);display:grid;place-items:center;color:#fff;font-weight:900}.composer-top b{display:block;font-size:13px}.composer-top small{color:var(--muted);font-size:11px}
+textarea{width:100%;min-height:95px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:13px;font:14px Arial;outline:none}textarea:focus,input:focus{border-color:var(--purple)}.upload-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}.file-label,.btn{border:0;border-radius:10px;padding:11px 14px;font-size:12px;font-weight:bold;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.file-label{background:#f1effb;color:#5542b0}.file-label input{display:none}.btn{background:var(--purple);color:white}.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.5;cursor:not-allowed}.btn-outline{background:#fff;color:var(--purple);border:1px solid #dcd5fa}.preview{display:none;margin-top:14px;padding:10px;background:#faf9fd;border:1px dashed #d8d2eb;border-radius:12px}.preview.show{display:block}.preview img,.preview video{display:block;max-width:100%;max-height:300px;margin:auto;border-radius:9px}.preview-name{font-size:11px;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}.feed-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.feed-head small{color:var(--muted)}
+.post{overflow:hidden;margin-bottom:18px}.post-head{display:flex;align-items:center;gap:10px;padding:16px 17px 10px}.post-head .avatar{width:35px;height:35px}.post-head b{font-size:13px}.post-head small{display:block;font-size:10px;color:var(--muted);margin-top:3px}.post-caption{padding:4px 17px 14px;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.post-media{background:#141126;display:flex;justify-content:center;align-items:center;max-height:560px}.post-media img{display:block;width:100%;max-height:560px;object-fit:contain}.post-media video{display:block;width:100%;max-height:560px}.post-actions{display:flex;justify-content:space-between;align-items:center;padding:12px 17px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.delete{border:0;background:transparent;color:#c34e63;font-weight:bold;cursor:pointer}.empty{padding:36px 20px;text-align:center;border:1px dashed #d5d0e4;border-radius:16px;color:var(--muted);background:#ffffff9c}.empty b{display:block;color:var(--ink);margin-bottom:6px}
+.side-card{padding:18px;margin-bottom:16px}.side-card h3{font-size:14px;margin:0 0 10px}.side-card p,.side-card li{font-size:12px;color:var(--muted);line-height:1.65}.side-card ul{padding-left:17px;margin:8px 0}.tip{background:#f4f0ff;border:1px solid #e5ddff;border-radius:12px;padding:12px;color:#5542a9;font-size:11px;line-height:1.6}
+footer{background:var(--deep);color:#aaa4c5;padding:23px 0;font-size:11px;text-align:center}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.hero-chip{display:none}.navlinks{gap:12px;font-size:11px}}
+@media(max-width:520px){.navlinks a:nth-child(2){display:none}.hero{padding:42px 0}.composer{padding:14px}.upload-row>*{flex:1;justify-content:center}.feed-head{align-items:flex-end}}
+
+.seo-tools{margin-top:14px;padding:15px;background:#faf9fd;border:1px solid var(--line);border-radius:13px}
+.field-label{display:block;font-size:11px;font-weight:800;margin:11px 0 6px;color:#4c4666}
+.seo-tools input[type=text]{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;font-size:12px;outline:none;background:#fff}
+.dest-title{font-size:12px;font-weight:800;margin:15px 0 8px}
+.destinations{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.destinations label{font-size:11px;color:#59546e;display:flex;align-items:center;gap:6px}
+.destinations input{accent-color:var(--purple)}
+.seo-help{font-size:10px;color:var(--muted);line-height:1.6;margin:12px 0 0}
+.distribution{margin-top:15px;padding:15px;border:1px solid #dcd5fa;background:#f8f6ff;border-radius:13px}
+.distribution h3{font-size:14px;margin:0 0 6px}.distribution p{font-size:11px;color:var(--muted);line-height:1.6}
+.share-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 13px}
+.share-links a{font-size:11px;font-weight:800;padding:9px 11px;border-radius:9px;background:#fff;border:1px solid #e3def2;color:#5542b0}
+.post-actions{display:flex;justify-content:space-between;align-items:center;padding:12px 17px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+@media(max-width:520px){.destinations{grid-template-columns:repeat(2,1fr)}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#">LIPA<span>HUB</span><small>MEDIA</small></a><nav class="navlinks"><a href="#feed">Latest posts</a><a href="#publisher">Publish</a><a href="#about">About</a></nav></div></header>
+<section class="hero"><div class="wrap hero-inner"><div><div class="eyebrow">THE LIPAHUB COMMUNITY SPACE</div><h1>Stories, skills &<br><span>digital inspiration.</span></h1><p>Share videos, photos, captions, announcements and helpful digital tips with your LIPAHUB community.</p></div><div class="hero-chip"><b>📸 ▶ ✍️</b><small>Photos · Videos · Captions</small></div></div></section>
+<main class="wrap">
+<div class="layout">
+<section>
+<div id="publisher" class="composer">
+  <div class="composer-top"><div class="avatar">L</div><div><b>Create a new post</b><small>Share an update with your audience</small></div></div>
+  <textarea id="caption" placeholder="Write your caption here... Add a story, announcement, motivation or digital tip."></textarea>
+  <div class="seo-tools">
+    <label class="field-label" for="postTitle">SEO post title</label>
+    <input id="postTitle" type="text" maxlength="90" placeholder="Example: LIPAHUB Africa – Digital Skills and Affiliate Marketing">
+    <label class="field-label" for="seoKeywords">Search phrases (separate with commas)</label>
+    <input id="seoKeywords" type="text" placeholder="LIPAHUB, online earning Africa, affiliate marketing Ghana, digital skills">
+    <label class="field-label" for="hashtags">Hashtags</label>
+    <input id="hashtags" type="text" placeholder="#LIPAHUB #AfricaDigitalSkills #AffiliateMarketing">
+    <div class="dest-title">Prepare this post for</div>
+    <div class="destinations">
+      <label><input type="checkbox" class="destination" value="facebook" checked> Facebook</label>
+      <label><input type="checkbox" class="destination" value="instagram" checked> Instagram</label>
+      <label><input type="checkbox" class="destination" value="blogger" checked> Blogger</label>
+      <label><input type="checkbox" class="destination" value="google" checked> Google Search</label>
+      <label><input type="checkbox" class="destination" value="youtube"> YouTube</label>
+      <label><input type="checkbox" class="destination" value="tiktok"> TikTok</label>
+    </div>
+    <p class="seo-help">This prepares platform-specific text and sharing links. Direct publishing needs connected accounts and approved API access; Google Search and Chrome are not social networks.</p>
+  </div>
+  <div class="upload-row">
+    <label class="file-label">📷 Add photo<input id="photoInput" type="file" accept="image/*"></label>
+    <label class="file-label">🎥 Add video<input id="videoInput" type="file" accept="video/*"></label>
+    <button class="btn" id="publishBtn" disabled>Publish post ↑</button>
+  </div>
+  <div class="preview" id="preview"><div id="previewMedia"></div><div class="preview-name" id="fileName"></div></div>
+  <div class="distribution" id="distribution" hidden>
+    <h3>Publishing pack ready</h3>
+    <p id="distributionNote">Your post is saved in this browser. Copy the prepared caption or open a selected platform.</p>
+    <div id="shareLinks" class="share-links"></div>
+    <button class="btn btn-outline" id="copyPack">Copy caption + SEO pack</button>
+  </div>
+</div>
+<div id="feed">
+  <div class="feed-head"><h2 class="section-title">Latest posts</h2><small id="postCount">0 posts</small></div>
+  <div id="posts"><div class="empty"><b>Your content feed is ready.</b>Add a photo or video, write a caption and press Publish post.</div></div>
+</div>
+</section>
+<aside>
+  <div class="side-card" id="about"><h3>About LIPAHUB Media</h3><p>A place to share LIPAHUB news, online earning education, digital skills, community stories, photos and videos.</p></div>
+  <div class="side-card"><h3>Posting ideas</h3><ul><li>Platform announcements</li><li>Digital marketing tips</li><li>Affiliate marketing education</li><li>Training and event videos</li><li>Community success stories</li></ul></div>
+  <div class="side-card"><h3>Important publishing note</h3><div class="tip">Posts are saved in this browser only in this starter version. Sharing links and SEO text can be prepared here, but automatic publishing requires a secure server, platform app approvals, account authorization and API credentials. Google Search indexing is handled through Search Console and sitemaps.</div></div>
+  <div class="side-card"><h3>Join LIPAHUB</h3><p>Ready to explore the platform?</p><a class="btn" style="width:100%;justify-content:center" href="https://lipahub.com/register.php?ref=NatiliKE">Register now ↗</a></div>
+</aside>
+</div>
+</main>
+<footer><div class="wrap">© 2026 LIPAHUB Media · Share knowledge. Create. Grow.</div></footer>
+<script>
+const DB_NAME='lipahub_media_db', STORE='posts';
+let selectedFile=null, selectedType=null, previewUrl=null;
+const caption=document.getElementById('caption'), photoInput=document.getElementById('photoInput'), videoInput=document.getElementById('videoInput');
+const postTitle=document.getElementById('postTitle'), seoKeywords=document.getElementById('seoKeywords'), hashtags=document.getElementById('hashtags');
+const publishBtn=document.getElementById('publishBtn'), preview=document.getElementById('preview'), previewMedia=document.getElementById('previewMedia');
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function transaction(mode,fn){return openDB().then(db=>new Promise((resolve,reject)=>{const tx=db.transaction(STORE,mode),store=tx.objectStore(STORE);let result=fn(store);tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);}));}
+function setFile(file,type){if(!file)return;selectedFile=file;selectedType=type;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(file);previewMedia.innerHTML='';let el=document.createElement(type==='image'?'img':'video');el.src=previewUrl;if(type==='video'){el.controls=true;el.playsInline=true;}previewMedia.appendChild(el);document.getElementById('fileName').textContent=file.name+' · '+(file.size/1024/1024).toFixed(2)+' MB';preview.classList.add('show');updateButton();}
+photoInput.addEventListener('change',e=>{videoInput.value='';setFile(e.target.files[0],'image');});
+videoInput.addEventListener('change',e=>{photoInput.value='';setFile(e.target.files[0],'video');});
+function updateButton(){publishBtn.disabled=!(caption.value.trim()||selectedFile);}
+caption.addEventListener('input',updateButton);
+publishBtn.addEventListener('click',async()=>{publishBtn.disabled=true;publishBtn.textContent='Saving...';try{const record={caption:caption.value.trim(),title:postTitle.value.trim(),keywords:seoKeywords.value.trim(),hashtags:hashtags.value.trim(),destinations:[...document.querySelectorAll('.destination:checked')].map(x=>x.value),file:selectedFile,type:selectedType,createdAt:Date.now()};
+await transaction('readwrite',store=>store.add(record));
+showDistribution(record);
+caption.value='';postTitle.value='';seoKeywords.value='';hashtags.value='';photoInput.value='';videoInput.value='';selectedFile=null;selectedType=null;preview.classList.remove('show');previewMedia.innerHTML='';document.getElementById('fileName').textContent='';await renderPosts();}catch(err){alert('Could not save this post. The file may be too large or browser storage may be full.');}finally{publishBtn.textContent='Publish post ↑';updateButton();}});
+
+function showDistribution(p){
+ const panel=document.getElementById('distribution'),links=document.getElementById('shareLinks');
+ const full=[p.caption,p.hashtags].filter(Boolean).join('\n\n');
+ const encoded=encodeURIComponent(full);
+ const urls={
+  facebook:'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent('https://lipahub.com/'),
+  instagram:'https://www.instagram.com/',
+  blogger:'https://www.blogger.com/blog/posts/',
+  youtube:'https://studio.youtube.com/',
+  tiktok:'https://www.tiktok.com/'
+ };
+ const labels={facebook:'Open Facebook',instagram:'Open Instagram',blogger:'Open Blogger',youtube:'Open YouTube Studio',tiktok:'Open TikTok'};
+ links.innerHTML='';
+ (p.destinations||[]).forEach(d=>{
+   const a=document.createElement('a');a.href=d==='google'?'https://search.google.com/search-console':urls[d]||'#';a.target='_blank';a.rel='noopener';a.textContent=d==='google'?'Google Search Console':labels[d]||d;links.appendChild(a);
+ });
+ document.getElementById('distributionNote').textContent='Saved to this browser feed. Use Copy caption + SEO pack, then paste into each selected platform. These links open the platform; they do not publish automatically.';
+ document.getElementById('copyPack').onclick=async()=>{
+   const pack=[p.title?'TITLE: '+p.title:'', 'CAPTION: '+p.caption, p.keywords?'SEO PHRASES: '+p.keywords:'',p.hashtags?'HASHTAGS: '+p.hashtags:'','WEBSITE: https://lipahub.com/'].filter(Boolean).join('\n\n');
+   try{await navigator.clipboard.writeText(pack);document.getElementById('copyPack').textContent='Copied!';}
+   catch(e){prompt('Copy your publishing pack:',pack);}
+ };
+ panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+async function getPosts(){const db=await openDB();return new Promise((resolve,reject)=>{const req=db.transaction(STORE,'readonly').objectStore(STORE).getAll();req.onsuccess=()=>resolve(req.result.sort((a,b)=>b.createdAt-a.createdAt));req.onerror=()=>reject(req.error);});}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function renderPosts(){const posts=await getPosts(),host=document.getElementById('posts');document.getElementById('postCount').textContent=posts.length+' '+(posts.length===1?'post':'posts');host.innerHTML='';if(!posts.length){host.innerHTML='<div class="empty"><b>Your content feed is ready.</b>Add a photo or video, write a caption and press Publish post.</div>';return;}for(const p of posts){const card=document.createElement('article');card.className='post';const date=new Date(p.createdAt).toLocaleString();card.innerHTML='<div class="post-head"><div class="avatar">L</div><div><b>LIPAHUB Media</b><small>'+esc(date)+'</small></div></div>'+(p.caption?'<div class="post-caption">'+esc(p.caption)+'</div>':'');if(p.file){const media=document.createElement('div');media.className='post-media';const el=document.createElement(p.type==='image'?'img':'video');el.src=URL.createObjectURL(p.file);if(p.type==='video'){el.controls=true;el.playsInline=true;}media.appendChild(el);card.appendChild(media);}const actions=document.createElement('div');actions.className='post-actions';actions.innerHTML='<span>Community update</span><button class="delete" style="color:#6048c8" type="button">Prepare sharing pack</button>';actions.querySelector('button').addEventListener('click',()=>showDistribution(p));card.appendChild(actions);host.appendChild(card);}}
+renderPosts().catch(()=>{document.getElementById('posts').innerHTML='<div class="empty">Your browser does not support local post storage. Try a recent version of Chrome.</div>';});
+</script>
+</body>
+</html>
